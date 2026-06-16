@@ -128,6 +128,52 @@ main nav {
     gap: 1rem;
 }
 
+.featured-buttons-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.image-button {
+  display: block;
+  width: 420px;
+  height: 200px;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: var(--card-shadow);
+  position: relative;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.image-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.2), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.image-button:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--card-hover-shadow);
+  border-color: var(--text-muted);
+}
+
+.image-button:hover::before {
+  transform: translateX(100%);
+}
+
 .socials {
     display: flex;
     flex-direction: column;
@@ -337,5 +383,10 @@ footer {
     .tagline {
         font-size: 1.05rem;
         max-width: 95%;
+    }
+
+    .image-button {
+      width: 100%;
+      height: 140px;
     }
 }
